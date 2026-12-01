@@ -1,23 +1,27 @@
 <?php
-$br = (php_sapi_name() === 'cli') ? PHP_EOL : '<br>';
+$br = "\n";
+$login = "ershov";
 
-$rub     = 15000;
-$usdRate = 92.5;
-$eurRate = 99.8;
+$part1 = mb_strtoupper(mb_substr($login, 0, 3));
+$part2 = rand(100, 999);
 
-$usd = $rub / $usdRate;
-$usd *= 0.98;
+$special_chars = ["!", "#", "$", "%"];
+$part3 = $special_chars[rand(0, count($special_chars) - 1)];
 
-$eur = $rub / $eurRate;
-$eur *= 0.98;
+$password = $part1 . $part2 . $part3;
 
-$usd = round($usd, 2);
-$eur = round($eur, 2);
+echo "Задание 1: Генератор паролей" . $br;
+echo "Исходный пароль: " . $password . $br;
+echo "Длина пароля: " . mb_strlen($password) . " символов" . $br;
 
-echo "$rub руб. = $usd долларов (с учётом комиссии 2%)" . $br;
-echo "$rub руб. = $eur евро (с учётом комиссии 2%)" . $br;
-
-if ($usd < 100) {
-    echo "Сумма слишком мала для обмена" . $br;
+if (mb_strlen($password) < 8) {
+    $diff = 8 - mb_strlen($password);
+    $password = $password . str_repeat("!", $diff);
+    echo "Пароль был дополнен до 8 символов." . $br;
 }
+
+$pass_len = mb_strlen($password);
+$masked_password = mb_substr($password, 0, 2) . str_repeat("*", $pass_len - 2);
+
+echo "Итоговый замаскированный пароль: " . $masked_password . $br;
 ?>
