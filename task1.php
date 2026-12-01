@@ -28,7 +28,7 @@
 
     <?php
     if (isset($_GET['n'])) {
-        $n = (int)$_GET['n']; // Приводим к целому числу для безопасности
+        $n = (int)$_GET['n'];
         echo "<h3>Таблица умножения на $n</h3>";
         echo "<table border='1' style='border-collapse: collapse; text-align: center;'>";
 
